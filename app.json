@@ -4,7 +4,7 @@
     "slug": "geoplanta",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/geoplan.png",
     "scheme": "geoplanta",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -12,6 +12,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.benjamin.geoplanta",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -30,8 +32,8 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "image": "./assets/images/geoplan.png",
+          "imageWidth": 260,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
           "dark": {
@@ -43,6 +45,23 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "supabaseUrl": "https://hlviqweyzwskratxtmvq.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhsdmlxd2V5endza3JhdHh0bXZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk2MDMyNzYsImV4cCI6MjA3NTE3OTI3Nn0.Td7HBY5oyBwwZeJsyXX9vPrtiaPI3P6Y6BOJxKuHG4Y",
+      "jwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
+      "n8nBaseUrl": "https://control.tecnocloud.com",
+      "n8nWebhookPath": "/webhook/fccbef54-c068-4a9b-8a56-b2492910b8d1",
+      "n8nAuthMode": "none",
+      "n8nJwtToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
+      "elevenAgentId": "agent_7101k6s4kegnffsb6766nmnh52h5",
+      "elevenApiKey": "sk_6c8ba7d95e5f4d2188093f1697749373baaa7a08ba4d7669",
+      "elevenVoiceId": "21m00Tcm4TlvDq8ikWAM",
+      "elevenModelId": "eleven_turbo_v2",
+      "router": {},
+      "eas": {
+        "projectId": "2b59819a-4e14-48bb-a874-cfee0c652803"
+      }
     }
   }
 }

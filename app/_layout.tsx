@@ -14,9 +14,13 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      
       <Stack>
+        <Stack.Screen name="splash" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        {/* 'inicio' no se declara explícitamente para evitar warning 'extraneous'.
+            La ruta se resolverá automáticamente desde app/inicio.tsx */}
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

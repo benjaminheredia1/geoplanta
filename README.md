@@ -1,50 +1,99 @@
-# Welcome to your Expo app 👋
+<div align="center">
+   <img src="./assets/images/geoplan.png" alt="Geoplanta" width="160" />
+   <h1>Geoplanta</h1>
+   <p><strong>Monitoreo geoespacial y simulación de eventos ambientales con Heatmap, chat asistente e integración Supabase.</strong></p>
+   <p>
+      <a href="#caracteristicas">Características</a> ·
+      <a href="#arquitectura">Arquitectura</a> ·
+      <a href="#instalacion">Instalación</a> ·
+      <a href="#simulacion">Simulación</a> ·
+      <a href="#build">Build</a>
+   </p>
+</div>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+## Visión general
+Geoplanta es una aplicación móvil construida con Expo + React Native enfocada en visualizar y gestionar eventos ambientales (incendios, tala, emisiones CO₂) sobre un mapa con heatmap. Incluye:
 
-1. Install dependencies
+- Persistencia de eventos en Supabase
+- Simulación local (no persistida) de distintos tipos de eventos
+- Chat asistente conectado vía Webhook (n8n) con varios modos de autenticación
+- Panel de creación/edición rápido con animaciones
+- Splash screen personalizado y pantalla intermedia `splash`
+- Logout de sesión Supabase
 
-   ```bash
-   npm install
-   ```
+## Características
+1. Heatmap dinámico (react-native-maps + capa Heatmap)
+2. CRUD de eventos (título, coordenadas, peso 1–10)
+3. Simulación de categorías: 🔥 Fuego, 🪓 Tala, 🟣 CO₂
+4. Streaming de simulación (regeneración cada 7s opcional)
+5. Filtro por peso mínimo
+6. Chat flotante con debugging toggle
+7. Distinción visual de eventos simulados (badge SIM)
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Arquitectura
+```
+app/
+   inicio.tsx        # Pantalla principal (mapa, heatmap, panel, chat, simulación)
+   splash.tsx        # Pantalla inicial temporal
+   (tabs)/           # Navegación por Expo Router (layout de pestañas)
+components/         # Componentes UI reutilizables
+hooks/              # Hooks de tema y esquema de color
+constants/          # Temas / paleta
+src/styles/         # Estilos externos (alias @styles)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Dependencias clave
+- expo-router, react-native-maps, react-native-reanimated
+- @supabase/supabase-js para almacenamiento remoto
+- nativewind (preparado para estilos utilitarios)
 
-## Learn more
+## Instalación
+```bash
+git clone git@github.com:benjaminheredia1/geoplanta.git
+cd geoplanta
+npm install
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Si necesitas mapa: instala dependencias nativas compatibles (ya listadas en `package.json`).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Variables sensibles
+Actualmente algunas claves están en `app.json` (`extra`). Se recomienda migrarlas a `app.config.js` y usar prefijo `EXPO_PUBLIC_` o almacenamiento seguro antes de publicar.
 
-## Join the community
+## Simulación
+En la pantalla principal:
+- Botón “⚙ Simular” activa eventos sintéticos (no se guardan)
+- Ajusta cantidad por categoría, activa/desactiva categorías
+- “Regen” regenera lote; “Streaming ON” regenera cada 7s
+- Badge “SIM” identifica eventos sintéticos
 
-Join our community of developers creating universal apps.
+## Build (APK / AAB)
+Perfiles definidos en `eas.json`:
+```bash
+eas build --platform android --profile preview     # APK interno
+eas build --platform android --profile production  # AAB para Play Store
+```
+Asegúrate de tener `package-lock.json` actualizado.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Scripts útiles
+```bash
+npm run start          # Desarrollo
+npm run android        # Abrir en emulador Android
+npm run ios            # iOS (requiere macOS)
+npm run web            # Versión web
+npm run tailwind:build # (si usas estilos Tailwind para web)
+```
+
+## Próximos pasos sugeridos
+- Extraer secretos fuera de `app.json`
+- Añadir tests unitarios básicos de generador de simulación
+- Modo clustering de puntos / capas por categoría
+- Internacionalización (i18n)
+
+## Licencia
+Pendiente de definir (MIT sugerida).
+
+---
+Hecho con cariño por @benjaminheredia1.
